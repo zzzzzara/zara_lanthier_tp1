@@ -1320,7 +1320,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -84, y: -108.99518}
+  m_AnchoredPosition: {x: -7.9000244, y: -108.99518}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &319051133
@@ -4504,7 +4504,6 @@ GameObject:
   - component: {fileID: 1266188991}
   - component: {fileID: 1266188990}
   - component: {fileID: 1266188989}
-  - component: {fileID: 1266188988}
   - component: {fileID: 1266188993}
   m_Layer: 5
   m_Name: Canvas (1)
@@ -4513,20 +4512,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1266188988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1266188987}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9454d07b6e8929f468bb822e30a1b90f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Timer
-  timerText: {fileID: 1399542679}
-  remainingTime: 90
 --- !u!114 &1266188989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7380,8 +7365,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -7.5098696, y: 0}
+  m_SizeDelta: {x: -15.020262, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2028402315
 MonoBehaviour:

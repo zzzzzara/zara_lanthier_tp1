@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
+[DefaultExecutionOrder(1000)]   // s'exécute après les autres scripts
 public class ConsigneDemmenagement : MonoBehaviour
 {
     public enum Categorie { Meuble, Cuisine, Decoration, Couvert }
@@ -24,8 +25,6 @@ public class ConsigneDemmenagement : MonoBehaviour
     public Button boutonVerifier;
     public string nomSceneReussite = "SceneReussite";
     public string nomSceneEchec = "SceneEchec";
-    [Tooltip("Maintenir cette touche pour afficher le curseur et cliquer sur Vérifier")]
-    public KeyCode toucheCurseur = KeyCode.LeftAlt;
 
     [Header("Affichage")]
     public float delaiEntreMots = 0.25f;
@@ -41,6 +40,7 @@ public class ConsigneDemmenagement : MonoBehaviour
     private float tempsRestant;
     private bool chronoDemarre = false;
     private bool consigneEnCours = true;
+    private bool curseurLibre = true;   // état voulu pour la souris
 
     private static readonly Categorie[][] combinaisons =
     {
@@ -49,8 +49,7 @@ public class ConsigneDemmenagement : MonoBehaviour
         new[] { Categorie.Cuisine,  Categorie.Decoration, Categorie.Couvert    }
     };
 
-    // ===== API à appeler depuis tes magasins =====
-    // Exemple : ConsigneDemmenagement.AjouterAchat(ConsigneDemmenagement.Categorie.Meuble);
+    // ===== API appelée par les magasins (BoutonAcheter) =====
     public static bool AjouterAchat(Categorie categorie)
     {
         if (achats.Count >= 3) return false;   // déjà 3 éléments choisis
@@ -63,7 +62,7 @@ public class ConsigneDemmenagement : MonoBehaviour
         return achats.Count;
     }
 
-    // À appeler pour relancer une nouvelle partie (menu, etc.)
+    // Remet la consigne à zéro (nouvelle partie)
     public static void ReinitialiserConsigne()
     {
         consigneValidee = false;
@@ -108,9 +107,6 @@ public class ConsigneDemmenagement : MonoBehaviour
             tempsRestant = tempsRestantSauvegarde;
             chronoDemarre = chronoActifSauvegarde;
             AfficherChrono();
-
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
             return;
         }
 
@@ -123,8 +119,6 @@ public class ConsigneDemmenagement : MonoBehaviour
 
         boutonCommencer.onClick.RemoveAllListeners();
         boutonCommencer.onClick.AddListener(Commencer);
-
-        LibererSouris();
 
         if (choixIndex < 0)
             choixIndex = Random.Range(0, combinaisons.Length);
@@ -184,18 +178,6 @@ public class ConsigneDemmenagement : MonoBehaviour
         boutonCommencer.gameObject.SetActive(true);
     }
 
-    void LibererSouris()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
-
-    void VerrouillerSouris()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
     public void Commencer()
     {
         consigneEnCours = false;
@@ -212,32 +194,26 @@ public class ConsigneDemmenagement : MonoBehaviour
         SauvegarderChrono();
         AfficherChrono();
 
-        VerrouillerSouris();
+        curseurLibre = false;   // la souris disparaît
     }
 
     void Update()
     {
+        // ----- Décide si la souris doit être visible -----
         if (consigneEnCours)
         {
-            LibererSouris();
+            curseurLibre = true;     // pendant la consigne
             return;
         }
 
-        // Le bouton Vérifier apparaît dès que 3 éléments sont choisis
-        if (boutonVerifier != null)
-        {
-            bool visible = chronoDemarre && achats.Count >= 3;
-            if (boutonVerifier.gameObject.activeSelf != visible)
-                boutonVerifier.gameObject.SetActive(visible);
+        bool verifierVisible = chronoDemarre && achats.Count >= 3;
 
-            // Maintenir la touche pour afficher le curseur et cliquer sur le bouton
-            if (visible)
-            {
-                if (Input.GetKeyDown(toucheCurseur)) LibererSouris();
-                if (Input.GetKeyUp(toucheCurseur)) VerrouillerSouris();
-            }
-        }
+        if (boutonVerifier != null && boutonVerifier.gameObject.activeSelf != verifierVisible)
+            boutonVerifier.gameObject.SetActive(verifierVisible);
 
+        curseurLibre = verifierVisible;   // visible seulement pour cliquer sur Vérifier
+
+        // ----- Chrono -----
         if (!chronoDemarre) return;
 
         tempsRestant -= Time.deltaTime;
@@ -253,6 +229,21 @@ public class ConsigneDemmenagement : MonoBehaviour
 
         SauvegarderChrono();
         AfficherChrono();
+    }
+
+    // Appliqué après tous les autres scripts : on a le dernier mot sur la souris
+    void LateUpdate()
+    {
+        if (curseurLibre)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     // ===== Vérification =====
@@ -277,9 +268,12 @@ public class ConsigneDemmenagement : MonoBehaviour
     void TerminerScene(bool reussite)
     {
         chronoDemarre = false;
-        LibererSouris();
-        ReinitialiserConsigne();   // la prochaine partie repartira de zéro
-        ShoppingState.Reinitialiser();
+        curseurLibre = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        ReinitialiserConsigne();         // consigne, achats, chrono
+        ShoppingState.Reinitialiser();   // budget, catégories, boutiques visitées
         SceneManager.LoadScene(reussite ? nomSceneReussite : nomSceneEchec);
     }
 
