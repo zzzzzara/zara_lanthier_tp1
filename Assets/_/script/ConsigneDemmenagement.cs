@@ -279,6 +279,7 @@ public class ConsigneDemmenagement : MonoBehaviour
         chronoDemarre = false;
         LibererSouris();
         ReinitialiserConsigne();   // la prochaine partie repartira de zéro
+        ShoppingState.Reinitialiser();
         SceneManager.LoadScene(reussite ? nomSceneReussite : nomSceneEchec);
     }
 

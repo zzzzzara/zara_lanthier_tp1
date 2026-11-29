@@ -1795,7 +1795,7 @@ GameObject:
   - component: {fileID: 267965643}
   - component: {fileID: 267965642}
   m_Layer: 5
-  m_Name: BoutonCommencer
+  m_Name: boutonCommencer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15464,7 +15464,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2113582506
 RectTransform:
   m_ObjectHideFlags: 0
