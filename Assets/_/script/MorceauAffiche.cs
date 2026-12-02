@@ -4,9 +4,14 @@ using UnityEngine.UI;
 public class MorceauAffiche : MonoBehaviour
 {
     // Les nouveaux types sont à la FIN pour ne pas changer les valeurs déjà réglées dans l'Inspector
-    public enum TypeMorceau { Chandail, Pantalon, Accessoire, Cadeau, Dessert }
+    public enum TypeMorceau
+    {
+        Chandail, Pantalon, Accessoire,      // niveau 1
+        Cadeau, Dessert,                     // niveau 2
+        Cuisine, Couvert, Meuble, Decoration // niveau 3
+    }
 
-    private const int NOMBRE_TYPES = 5;
+    private const int NOMBRE_TYPES = 9;
 
     [Header("Boutique (scène de sélection)")]
     public SelectCharacter selecteur;   // l'objet qui a SelectCharacter
@@ -22,13 +27,26 @@ public class MorceauAffiche : MonoBehaviour
     public Image imageCadeau;
     public Image imageDessert;
 
+    [Header("Ville niveau 3 (images du canvas)")]
+    public Image imageCuisine;
+    public Image imageCouvert;
+    public Image imageMeuble;
+    public Image imageDecoration;
+
     static Sprite[] choisis = new Sprite[NOMBRE_TYPES];
 
-    // Remet tout à zéro au lancement du jeu et à chaque changement de niveau
+    // Remet tout à zéro au lancement du jeu
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void Vider()
     {
         choisis = new Sprite[NOMBRE_TYPES];
+    }
+
+    // Remet à zéro seulement les images du niveau 3 (à appeler à la fin du niveau 3)
+    public static void ViderNiveau3()
+    {
+        for (int i = (int)TypeMorceau.Cuisine; i <= (int)TypeMorceau.Decoration; i++)
+            choisis[i] = null;
     }
 
     void Start()
@@ -36,8 +54,14 @@ public class MorceauAffiche : MonoBehaviour
         Afficher(imageChandail, TypeMorceau.Chandail);
         Afficher(imagePantalon, TypeMorceau.Pantalon);
         Afficher(imageAccessoire, TypeMorceau.Accessoire);
+
         Afficher(imageCadeau, TypeMorceau.Cadeau);
         Afficher(imageDessert, TypeMorceau.Dessert);
+
+        Afficher(imageCuisine, TypeMorceau.Cuisine);
+        Afficher(imageCouvert, TypeMorceau.Couvert);
+        Afficher(imageMeuble, TypeMorceau.Meuble);
+        Afficher(imageDecoration, TypeMorceau.Decoration);
     }
 
     // Une image est visible seulement si un morceau a été choisi

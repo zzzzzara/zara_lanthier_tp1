@@ -467,19 +467,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MorceauAffiche
   selecteur: {fileID: 1604844573}
-  type: 0
+  type: 8
   icones:
-  - {fileID: 21300000, guid: beb45f915cae2fe4eaf8a1ef638e7cb4, type: 3}
-  - {fileID: 21300000, guid: 5d811216825ddce4c9df34e415650e88, type: 3}
-  - {fileID: 21300000, guid: dfc0de6ff8830ca4cafa2cc02a845101, type: 3}
-  - {fileID: 21300000, guid: 19a6319eed8c4ef449e94901604b06cf, type: 3}
-  - {fileID: 21300000, guid: 7ac966ee8e16b1046ba2f80db2e7f160, type: 3}
-  - {fileID: 21300000, guid: cbdc9fa8f03d4f54a9b7476a8e922c4f, type: 3}
+  - {fileID: 21300000, guid: b56581e22c434d7468683e93f5f85d50, type: 3}
+  - {fileID: 21300000, guid: c7dc4b269254c3b4b85bb79d5daf5f09, type: 3}
+  - {fileID: 21300000, guid: d0f35b195312ff84aa81e1f09fb5aef7, type: 3}
+  - {fileID: 21300000, guid: 4c5b9b6042befdd4aac27843c1c19d5d, type: 3}
+  - {fileID: 21300000, guid: 62b0241c1aec8bc4eb5f6e28b8533613, type: 3}
+  - {fileID: 21300000, guid: b37e8cdb86050de4daa8b5c84b7f31c2, type: 3}
   imageChandail: {fileID: 0}
   imagePantalon: {fileID: 0}
   imageAccessoire: {fileID: 0}
   imageCadeau: {fileID: 0}
   imageDessert: {fileID: 0}
+  imageCuisine: {fileID: 0}
+  imageCouvert: {fileID: 0}
+  imageMeuble: {fileID: 0}
+  imageDecoration: {fileID: 0}
 --- !u!1001 &146096621
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -966,19 +966,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MorceauAffiche
   selecteur: {fileID: 773252189}
-  type: 0
+  type: 7
   icones:
-  - {fileID: 21300000, guid: beb45f915cae2fe4eaf8a1ef638e7cb4, type: 3}
-  - {fileID: 21300000, guid: 5d811216825ddce4c9df34e415650e88, type: 3}
-  - {fileID: 21300000, guid: dfc0de6ff8830ca4cafa2cc02a845101, type: 3}
-  - {fileID: 21300000, guid: 19a6319eed8c4ef449e94901604b06cf, type: 3}
-  - {fileID: 21300000, guid: 7ac966ee8e16b1046ba2f80db2e7f160, type: 3}
-  - {fileID: 21300000, guid: cbdc9fa8f03d4f54a9b7476a8e922c4f, type: 3}
+  - {fileID: 21300000, guid: 6abdf4a5531ee484d95aa74005e3e743, type: 3}
+  - {fileID: 21300000, guid: 4119c5e9a30c1ac47b783191b28e0af3, type: 3}
+  - {fileID: 21300000, guid: 5e1c5ee16da2e8c4788cce2bd37a2124, type: 3}
+  - {fileID: 21300000, guid: cf7e4bc4a8dc11e40a282cf9964dca8e, type: 3}
   imageChandail: {fileID: 0}
   imagePantalon: {fileID: 0}
   imageAccessoire: {fileID: 0}
   imageCadeau: {fileID: 0}
   imageDessert: {fileID: 0}
+  imageCuisine: {fileID: 0}
+  imageCouvert: {fileID: 0}
+  imageMeuble: {fileID: 0}
+  imageDecoration: {fileID: 0}
 --- !u!1001 &308359175
 PrefabInstance:
   m_ObjectHideFlags: 0
