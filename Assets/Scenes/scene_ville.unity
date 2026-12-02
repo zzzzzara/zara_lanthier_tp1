@@ -6359,6 +6359,10 @@ MonoBehaviour:
   imageAccessoire: {fileID: 493588048}
   imageCadeau: {fileID: 0}
   imageDessert: {fileID: 0}
+  imageCuisine: {fileID: 0}
+  imageCouvert: {fileID: 0}
+  imageMeuble: {fileID: 0}
+  imageDecoration: {fileID: 0}
 --- !u!1 &1148827642
 GameObject:
   m_ObjectHideFlags: 0
@@ -6609,7 +6613,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: cf4e13d181202ee46b9b4b118aec9f5d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6650,8 +6654,8 @@ Transform:
   m_GameObject: {fileID: 1160567953}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9999488, z: -0, w: -0.010119556}
-  m_LocalPosition: {x: -36.164, y: 4.348, z: -39.288}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalPosition: {x: -36.28, y: 4.348, z: -39.06}
+  m_LocalScale: {x: 2.8520582, y: 1.0764054, z: 1.2386}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -7969,7 +7973,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: 031b0ce3aeae48a47b6a5dd1c2e1b212, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8010,8 +8014,8 @@ Transform:
   m_GameObject: {fileID: 1329705043}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.37331572, z: -0, w: -0.9277044}
-  m_LocalPosition: {x: -2.298, y: 4.909, z: -14.494}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalPosition: {x: -2.298, y: 5.21, z: -14.494}
+  m_LocalScale: {x: 3.1050754, y: 0.97585577, z: 0.97585577}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -9649,6 +9653,10 @@ MonoBehaviour:
   imageAccessoire: {fileID: 493588048}
   imageCadeau: {fileID: 0}
   imageDessert: {fileID: 0}
+  imageCuisine: {fileID: 0}
+  imageCouvert: {fileID: 0}
+  imageMeuble: {fileID: 0}
+  imageDecoration: {fileID: 0}
 --- !u!4 &1719410634
 Transform:
   m_ObjectHideFlags: 0
@@ -11238,7 +11246,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: 2606aa0fb9b99634597a911f70151ab1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11280,7 +11288,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9199598, z: -0, w: -0.3920129}
   m_LocalPosition: {x: 1.79, y: 4.909, z: -43.15}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalScale: {x: 3.6915236, y: 1.2386, z: 1.2386}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

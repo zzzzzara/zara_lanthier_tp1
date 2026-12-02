@@ -2693,7 +2693,7 @@ GameObject:
   - component: {fileID: 355747225}
   - component: {fileID: 355747224}
   m_Layer: 0
-  m_Name: Quad (3)
+  m_Name: Quad MEUBLE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2746,7 +2746,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: c8054f64c6b72f8449820e58b2b5d253, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2786,13 +2786,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355747223}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9199598, z: -0, w: -0.3920129}
+  m_LocalRotation: {x: -0, y: -0.9270316, z: -0, w: -0.37498337}
   m_LocalPosition: {x: 214.17, y: 4.909, z: 266.57}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalScale: {x: 3.2938092, y: 1.0458739, z: 1.2386}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 493.84, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 495.953, z: 0}
 --- !u!1 &363145609
 GameObject:
   m_ObjectHideFlags: 0
@@ -4412,7 +4412,7 @@ GameObject:
   - component: {fileID: 588854639}
   - component: {fileID: 588854638}
   m_Layer: 0
-  m_Name: Quad (1)
+  m_Name: Quad CUISINE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4465,7 +4465,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: 7253af6d899c5034a9023ee0a47025e4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4505,13 +4505,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 588854637}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.31674704, z: -0, w: -0.94851005}
-  m_LocalPosition: {x: 219.15, y: 4.59, z: 325.58}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalRotation: {x: -0, y: 0.3828223, z: -0, w: -0.923822}
+  m_LocalPosition: {x: 218.629, y: 4.59, z: 325.817}
+  m_LocalScale: {x: 3.5550296, y: 1.2386, z: 1.2386}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 323.06702, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 314.983, z: 0}
 --- !u!1001 &596650954
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12625,7 +12625,7 @@ GameObject:
   - component: {fileID: 1641604239}
   - component: {fileID: 1641604238}
   m_Layer: 0
-  m_Name: Quad (2)
+  m_Name: Quad COUVERT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12678,7 +12678,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: 8b69ef2aee4083d4c9bc6137724f0ae2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12718,13 +12718,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1641604237}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.32612425, z: -0, w: -0.9453269}
+  m_LocalRotation: {x: -0, y: -0.38639632, z: -0, w: -0.9223329}
   m_LocalPosition: {x: 245.463, y: 4.909, z: 293.902}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalScale: {x: 2.959594, y: 1.023158, z: 1.2386}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 398.06702, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 405.461, z: 0}
 --- !u!1001 &1652554570
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13794,7 +13794,7 @@ GameObject:
   - component: {fileID: 1813262514}
   - component: {fileID: 1813262513}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Quad DECO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13847,7 +13847,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d58f03d9ba8ef5047950b69ba8c90947, type: 2}
+  - {fileID: 2100000, guid: 4ae8e4cf7cf3c56449861821399e976d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13887,13 +13887,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813262512}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.94532686, z: -0, w: -0.32612437}
+  m_LocalRotation: {x: -0, y: 0.9225852, z: -0, w: -0.38579363}
   m_LocalPosition: {x: 187.05, y: 4.59, z: 298.32}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalScale: {x: 2.7090662, y: 0.8402539, z: 1.2386}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 218.067, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 225.386, z: 0}
 --- !u!1 &1832522017
 GameObject:
   m_ObjectHideFlags: 0
@@ -16217,7 +16217,6 @@ SceneRoots:
   - {fileID: 1989632081}
   - {fileID: 1944092986}
   - {fileID: 960428634}
-  - {fileID: 1813262516}
   - {fileID: 617927170}
   - {fileID: 1805846022}
   - {fileID: 1469730058}
@@ -16358,6 +16357,7 @@ SceneRoots:
   - {fileID: 588854641}
   - {fileID: 1641604241}
   - {fileID: 355747227}
+  - {fileID: 1813262516}
   - {fileID: 1661721759}
   - {fileID: 1805964384}
   - {fileID: 572863498}
