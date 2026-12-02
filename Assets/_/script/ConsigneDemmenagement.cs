@@ -11,6 +11,9 @@ public class ConsigneDemmenagement : MonoBehaviour
 {
     public enum Categorie { Meuble, Cuisine, Decoration, Couvert }
 
+    // Phases de la scène, qui décident de l'état de la souris
+    private enum Phase { Consigne, Jeu, Verification }
+
     [Header("Consigne")]
     public GameObject panneauConsigne;
     public TMP_Text texteConsigne;
@@ -40,7 +43,8 @@ public class ConsigneDemmenagement : MonoBehaviour
     private float tempsRestant;
     private bool chronoDemarre = false;
     private bool consigneEnCours = true;
-    private bool curseurLibre = true;   // état voulu pour la souris
+    private bool avertiDesaccord = false;
+    private Phase phase = Phase.Consigne;
 
     private static readonly Categorie[][] combinaisons =
     {
@@ -60,6 +64,15 @@ public class ConsigneDemmenagement : MonoBehaviour
     public static int NombreAchats()
     {
         return achats.Count;
+    }
+
+    // Nombre d'éléments choisis (compte aussi ChoixJoueur, au cas où une catégorie ne serait pas reconnue)
+    static int NombreChoix()
+    {
+        int n = achats.Count;
+        if (ChoixJoueur.choix != null && ChoixJoueur.choix.Count > n)
+            n = ChoixJoueur.choix.Count;
+        return n;
     }
 
     // Remet la consigne à zéro (nouvelle partie)
@@ -98,6 +111,7 @@ public class ConsigneDemmenagement : MonoBehaviour
         if (consigneValidee)
         {
             consigneEnCours = false;
+            phase = Phase.Jeu;
 
             boutonCommencer.gameObject.SetActive(false);
             texteConsigne.gameObject.SetActive(false);
@@ -111,6 +125,8 @@ public class ConsigneDemmenagement : MonoBehaviour
         }
 
         // ===== Première fois : affichage normal de la consigne =====
+        phase = Phase.Consigne;
+
         SetChronoVisible(false);
         if (panneauConsigne != null) panneauConsigne.SetActive(true);
         texteConsigne.gameObject.SetActive(true);
@@ -178,6 +194,14 @@ public class ConsigneDemmenagement : MonoBehaviour
         boutonCommencer.gameObject.SetActive(true);
     }
 
+    // Change de phase (un message dans la Console indique l'état de la souris)
+    void ChangerPhase(Phase nouvelle)
+    {
+        if (phase == nouvelle) return;
+        phase = nouvelle;
+        Debug.Log("[Souris] Phase : " + phase + " -> " + (phase == Phase.Jeu ? "VERROUILLÉE" : "LIBRE"));
+    }
+
     public void Commencer()
     {
         consigneEnCours = false;
@@ -194,24 +218,37 @@ public class ConsigneDemmenagement : MonoBehaviour
         SauvegarderChrono();
         AfficherChrono();
 
-        curseurLibre = false;   // la souris disparaît
+        ChangerPhase(Phase.Jeu);   // la souris se verrouille
     }
 
     void Update()
     {
-        // ----- Décide si la souris doit être visible -----
+        // ----- Phase Consigne : souris libre -----
         if (consigneEnCours)
         {
-            curseurLibre = true;     // pendant la consigne
+            phase = Phase.Consigne;
             return;
         }
 
-        bool verifierVisible = chronoDemarre && achats.Count >= 3;
+        // ----- Le bouton Vérifier apparaît dès que 3 éléments sont choisis -----
+        bool peutVerifier = chronoDemarre && NombreChoix() >= 3;
 
-        if (boutonVerifier != null && boutonVerifier.gameObject.activeSelf != verifierVisible)
-            boutonVerifier.gameObject.SetActive(verifierVisible);
+        if (boutonVerifier != null && boutonVerifier.gameObject.activeSelf != peutVerifier)
+            boutonVerifier.gameObject.SetActive(peutVerifier);
 
-        curseurLibre = verifierVisible;   // visible seulement pour cliquer sur Vérifier
+        // Une fois la vérification possible, la souris reste libre jusqu'à la fin
+        if (peutVerifier)
+            ChangerPhase(Phase.Verification);
+        else if (phase != Phase.Verification)
+            ChangerPhase(Phase.Jeu);
+
+        // Avertit si une catégorie n'a pas été reconnue (la vérification échouerait)
+        if (!avertiDesaccord && ChoixJoueur.choix != null && ChoixJoueur.choix.Count >= 3 && achats.Count < 3)
+        {
+            avertiDesaccord = true;
+            Debug.LogWarning("3 choix enregistrés, mais seulement " + achats.Count
+                + " catégorie(s) reconnue(s). Vérifie que 'Categorie' dans AchatObjet est bien : Meuble, Cuisine, Deco, Couvert.");
+        }
 
         // ----- Chrono -----
         if (!chronoDemarre) return;
@@ -234,15 +271,15 @@ public class ConsigneDemmenagement : MonoBehaviour
     // Appliqué après tous les autres scripts : on a le dernier mot sur la souris
     void LateUpdate()
     {
-        if (curseurLibre)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-        else
+        if (phase == Phase.Jeu)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+        }
+        else   // Consigne ou Vérification
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
     }
 
@@ -268,12 +305,12 @@ public class ConsigneDemmenagement : MonoBehaviour
     void TerminerScene(bool reussite)
     {
         chronoDemarre = false;
-        curseurLibre = true;
+        phase = Phase.Verification;   // souris libre pour les scènes suivantes
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         ReinitialiserConsigne();         // consigne, achats, chrono
-        ShoppingState.Reinitialiser();   // budget, catégories, boutiques visitées
+        ShoppingState.Reinitialiser();   // budget, catégories, boutiques visitées, images niveau 3
         SceneManager.LoadScene(reussite ? nomSceneReussite : nomSceneEchec);
     }
 
