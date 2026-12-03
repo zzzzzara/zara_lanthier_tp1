@@ -9,6 +9,9 @@ public static class ShoppingState
     public static int budgetRestant = 0;
     public static int totalDepense = 0;
 
+    // Nom du niveau dont le budget est déjà initialisé ("" = aucun)
+    public static string niveauBudget = "";
+
     public static List<string> categoriesAchetees = new List<string>();
     public static List<int> prixAchetes = new List<int>();
 
@@ -23,6 +26,20 @@ public static class ShoppingState
         budgetRestant = montant;
         totalDepense = 0;
         prixAchetes.Clear();
+    }
+
+    // Démarre un niveau avec un budget neuf, UNE SEULE FOIS par niveau.
+    // Renvoie true si le niveau vient d'être démarré, false si on revient d'une boutique.
+    public static bool DemarrerNiveau(string nomNiveau, int budgetDepart)
+    {
+        if (niveauBudget == nomNiveau)
+            return false;   // déjà démarré : on garde le budget actuel
+
+        Reinitialiser();                 // efface tout ce qui reste des niveaux précédents
+        niveauBudget = nomNiveau;
+        InitialiserBudget(budgetDepart);
+        StartShopping();
+        return true;
     }
 
     public static bool Acheter(int prix)
@@ -54,11 +71,14 @@ public static class ShoppingState
         shopAlreadyChosen = false;
         budgetRestant = 0;
         totalDepense = 0;
+        niveauBudget = "";
         categoriesAchetees.Clear();
         prixAchetes.Clear();
 
         ChoixJoueur.choix.Clear();
         ChoixJoueur.boutiquesVisitees.Clear();
         ChoixJoueur.aFaitUnChoix = false;
+
+        MorceauAffiche.ViderNiveau3();   // efface les images du niveau 3
     }
 }

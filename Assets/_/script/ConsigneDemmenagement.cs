@@ -89,7 +89,12 @@ public class ConsigneDemmenagement : MonoBehaviour
     {
         if (texteConsigne == null || boutonCommencer == null)
         {
-            Debug.LogError("Texte Consigne ou Bouton Commencer n'est pas assigné !");
+            Debug.LogError("ConsigneDemmenagement mal configuré — Scène : "
+                + SceneManager.GetActiveScene().name
+                + " | Objet : " + gameObject.name
+                + " | Texte Consigne : " + (texteConsigne == null ? "VIDE" : "ok")
+                + " | Bouton Commencer : " + (boutonCommencer == null ? "VIDE" : "ok"), this);
+            enabled = false;   // évite des erreurs en cascade
             return;
         }
         if (panneauChrono == null)
