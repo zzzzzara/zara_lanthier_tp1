@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/accueil.unity
     guid: bacfcbd112ba468498fe45250a55eca4
   - enabled: 1
+    path: "Assets/Scenes/cr\xE9dit.unity"
+    guid: 8bcbcf452392fcc478c61d3cdb6d3cd4
+  - enabled: 1
     path: Assets/Scenes/scene_ville.unity
     guid: 798e9bda3fc8af546aa1dc62e44548c3
   - enabled: 1
