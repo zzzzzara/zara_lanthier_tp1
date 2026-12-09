@@ -1592,6 +1592,7 @@ GameObject:
   - component: {fileID: 295314817}
   - component: {fileID: 295314816}
   - component: {fileID: 295314815}
+  - component: {fileID: 295314818}
   m_Layer: 5
   m_Name: "BoutonV\xE9rifier"
   m_TagString: Untagged
@@ -1616,7 +1617,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 628, y: 348}
+  m_AnchoredPosition: {x: 2.999988, y: 70.99997}
   m_SizeDelta: {x: 529.1, y: 90.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &295314815
@@ -1713,6 +1714,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 295314813}
   m_CullTransparentMesh: 1
+--- !u!114 &295314818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295314813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81508358999a0ce419607671d5538880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  sonClic: {fileID: 8300000, guid: d66c451aa5e136846b68a430418350d2, type: 3}
 --- !u!1 &307530132
 GameObject:
   m_ObjectHideFlags: 0
@@ -8796,6 +8810,7 @@ GameObject:
   - component: {fileID: 1771025710}
   - component: {fileID: 1771025709}
   - component: {fileID: 1771025708}
+  - component: {fileID: 1771025712}
   m_Layer: 5
   m_Name: BoutonDemarrer
   m_TagString: Untagged
@@ -8917,6 +8932,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 51}
   m_SizeDelta: {x: 357.2, y: 73.7}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1771025712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771025707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81508358999a0ce419607671d5538880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  sonClic: {fileID: 8300000, guid: d66c451aa5e136846b68a430418350d2, type: 3}
 --- !u!1 &1785645847
 GameObject:
   m_ObjectHideFlags: 0

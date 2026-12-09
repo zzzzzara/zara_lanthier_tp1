@@ -506,6 +506,10 @@ MonoBehaviour:
   imageAccessoire: {fileID: 0}
   imageCadeau: {fileID: 0}
   imageDessert: {fileID: 0}
+  imageCuisine: {fileID: 0}
+  imageCouvert: {fileID: 0}
+  imageMeuble: {fileID: 0}
+  imageDecoration: {fileID: 0}
 --- !u!1001 &193399942
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -654,6 +658,7 @@ GameObject:
   - component: {fileID: 225333694}
   - component: {fileID: 225333693}
   - component: {fileID: 225333692}
+  - component: {fileID: 225333695}
   m_Layer: 5
   m_Name: flechedroite
   m_TagString: Untagged
@@ -774,6 +779,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 225333690}
   m_CullTransparentMesh: 1
+--- !u!114 &225333695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225333690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81508358999a0ce419607671d5538880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  sonClic: {fileID: 8300000, guid: d66c451aa5e136846b68a430418350d2, type: 3}
 --- !u!1 &322279896
 GameObject:
   m_ObjectHideFlags: 0
@@ -887,6 +905,7 @@ GameObject:
   - component: {fileID: 402071547}
   - component: {fileID: 402071546}
   - component: {fileID: 402071545}
+  - component: {fileID: 402071548}
   m_Layer: 5
   m_Name: "S\xE9lectionner"
   m_TagString: Untagged
@@ -1009,6 +1028,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 402071543}
   m_CullTransparentMesh: 1
+--- !u!114 &402071548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402071543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81508358999a0ce419607671d5538880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  sonClic: {fileID: 8300000, guid: 23d1f8a2959585841bd5102aab5fc8c6, type: 3}
 --- !u!1001 &404390078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2192,6 +2224,7 @@ GameObject:
   - component: {fileID: 1018819029}
   - component: {fileID: 1018819028}
   - component: {fileID: 1018819027}
+  - component: {fileID: 1018819030}
   m_Layer: 5
   m_Name: flechegauche
   m_TagString: Untagged
@@ -2312,6 +2345,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1018819025}
   m_CullTransparentMesh: 1
+--- !u!114 &1018819030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1018819025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81508358999a0ce419607671d5538880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
+  sonClic: {fileID: 8300000, guid: d66c451aa5e136846b68a430418350d2, type: 3}
 --- !u!1001 &1049822376
 PrefabInstance:
   m_ObjectHideFlags: 0
