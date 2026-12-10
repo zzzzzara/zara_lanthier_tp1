@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -22,34 +23,31 @@ public class DialogueAleatoire : MonoBehaviour
 
     [Header("Boutons")]
     public Button boutonDemarrer;
-    public Button boutonVerifier; // apparaît quand les 3 morceaux sont choisis
+    public Button boutonVerifier;
 
     [Header("Chronomètre")]
     public TMP_Text texteChrono;
     public float dureeChrono = 60f;
 
     [Header("Résultat")]
-    public TMP_Text texteResultat; // optionnel
+    public TMP_Text texteResultat;
 
     [Header("Scènes")]
     public string nomSceneEchec = "SceneEchec";
     public string nomSceneProchainNiveau = "Niveau2";
 
     [Header("Souris")]
-    [Tooltip("Si activé, ce script gère la souris : libre quand un bouton est affiché, verrouillée pendant le jeu.")]
-    public bool forcerSourisLibre = true; // nom conservé pour ne pas perdre la valeur dans l'Inspector
+    public bool forcerSourisLibre = true;
 
-    // ---------- ÉTAT PERSISTANT ENTRE LES SCÈNES ----------
     private static bool chronoDejaDemarre = false;
     private static float tempsFinChrono = 0f;
     private static int indexDestination = -1;
 
-    // Même ordre que le tableau "dialogues"
     private static readonly Categorie[] categoriesDialogues =
     {
-        Categorie.Camping, // dialogue 0
-        Categorie.Plage,   // dialogue 1
-        Categorie.Ski      // dialogue 2
+        Categorie.Camping,
+        Categorie.Plage,
+        Categorie.Ski
     };
 
     public static Categorie Destination
@@ -69,7 +67,6 @@ public class DialogueAleatoire : MonoBehaviour
         tempsFinChrono = 0f;
         indexDestination = -1;
     }
-    // ------------------------------------------------------
 
     private float tempsRestant;
     private bool chronoEnCours = false;
@@ -99,7 +96,6 @@ public class DialogueAleatoire : MonoBehaviour
         if (texteResultat != null)
             texteResultat.text = "";
 
-        // --- Retour sur la scène : pas de dialogue ni de bouton démarrer, le chrono continue ---
         if (chronoDejaDemarre)
         {
             if (texteDialogue != null)
@@ -129,7 +125,6 @@ public class DialogueAleatoire : MonoBehaviour
             return;
         }
 
-        // --- Première visite : comportement normal ---
         LibererSouris();
 
         if (texteDialogue == null)
@@ -192,14 +187,18 @@ public class DialogueAleatoire : MonoBehaviour
         ShoppingState.StartShopping();
         ActualiserChrono();
 
-        // Le bouton est caché : la souris se verrouille pour jouer
         ActualiserSouris();
     }
 
     void Update()
     {
         if (forcerSourisLibre)
-            ActualiserSouris();
+        {
+            PauseMenu menuPause = FindFirstObjectByType<PauseMenu>();
+
+            if (menuPause == null || !menuPause.IsPaused)
+                ActualiserSouris();
+        }
 
         if (!chronoEnCours)
             return;
@@ -235,7 +234,6 @@ public class DialogueAleatoire : MonoBehaviour
         }
     }
 
-    // Affiche le bouton seulement quand les 3 morceaux sont choisis
     void ActualiserBoutonVerifier()
     {
         if (boutonVerifier == null)
@@ -247,7 +245,6 @@ public class DialogueAleatoire : MonoBehaviour
             boutonVerifier.gameObject.SetActive(troisChoisis);
     }
 
-    // Clic sur "Vérifier" -> réussite = niveau suivant, sinon échec
     public void VerifierEtTerminer()
     {
         if (chronoTermine)
@@ -268,27 +265,25 @@ public class DialogueAleatoire : MonoBehaviour
             if (c != Destination)
                 return false;
         }
+
         return true;
     }
 
-    // Vérification finale : échec ou niveau suivant
     void TerminerNiveau()
     {
         bool reussi = TenueCorrecte();
 
-        // ---- LOG DE DIAGNOSTIC ----
         string contenu = "";
         foreach (Categorie c in ChoixJoueur.choix)
             contenu += c + " ";
+
         Debug.Log("Destination : " + Destination +
                   " | Choix (" + ChoixJoueur.choix.Count + ") : " + contenu);
-        // ---------------------------
 
         Debug.Log(reussi
             ? "Tenue correcte : niveau suivant"
             : "Tenue incorrecte ou incomplète pour l'activité " + Destination + " : échec");
 
-        // Remise à zéro pour le prochain niveau ou le prochain essai
         ReinitialiserEtat();
         ChoixJoueur.Reinitialiser();
         MorceauAffiche.Vider();
@@ -296,7 +291,6 @@ public class DialogueAleatoire : MonoBehaviour
         SceneManager.LoadScene(reussi ? nomSceneProchainNiveau : nomSceneEchec);
     }
 
-    // ---------- GESTION DE LA SOURIS ----------
     void LibererSouris()
     {
         Cursor.visible = true;
@@ -309,8 +303,6 @@ public class DialogueAleatoire : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // Souris libre si le chrono ne tourne pas ou si un bouton est affiché,
-    // verrouillée le reste du temps pour pouvoir jouer
     void ActualiserSouris()
     {
         bool boutonDemarrerVisible = boutonDemarrer != null && boutonDemarrer.gameObject.activeSelf;
@@ -323,5 +315,4 @@ public class DialogueAleatoire : MonoBehaviour
         else
             VerrouillerSouris();
     }
-    // ------------------------------------------
 }
